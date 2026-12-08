@@ -1,0 +1,80 @@
+// SAMPLE EXERCISES FOR DEVELOPMENT. Short, general instructions written for testing; they have NOT been
+// reviewed by a qualified coach or physiotherapist. Review and edit them before real use.
+// Saved with isSample = true.
+
+// x(name, category, muscles, equipment, difficulty, measurementType, instructions, description)
+const x = (name, category, muscleGroups, equipment, difficulty, measurementType, instructions, description = '') => ({
+  name, category, muscleGroups, equipment, difficulty, measurementType, instructions, description,
+});
+
+export const exercises = [
+  // Strength: upper body
+  x('Push-up', 'strength', ['chest', 'triceps', 'shoulders'], ['none'], 'beginner', 'reps',
+    ['Start in a high plank with hands slightly wider than your shoulders.', 'Lower your chest towards the floor, keeping your body in a straight line.', 'Press back up to the start.'], 'A classic bodyweight chest exercise.'),
+  x('Incline push-up', 'strength', ['chest', 'triceps'], ['bench'], 'beginner', 'reps',
+    ['Place your hands on a sturdy bench or raised surface.', 'Keep your body straight and lower your chest to the edge.', 'Push back up.'], 'An easier push-up for building up strength.'),
+  x('Dumbbell bench press', 'strength', ['chest', 'triceps', 'shoulders'], ['dumbbell', 'bench'], 'intermediate', 'weight_reps',
+    ['Lie on a bench with a dumbbell in each hand at chest level.', 'Press the weights up until your arms are straight.', 'Lower with control.']),
+  x('Barbell bench press', 'strength', ['chest', 'triceps', 'shoulders'], ['barbell', 'bench'], 'intermediate', 'weight_reps',
+    ['Lie on the bench and grip the bar slightly wider than your shoulders.', 'Lower the bar to your chest with control.', 'Press it back up. Use a spotter for heavy sets.']),
+  x('Pull-up', 'strength', ['back', 'biceps'], ['pull_up_bar'], 'advanced', 'reps',
+    ['Hang from the bar with palms facing away.', 'Pull your chest towards the bar.', 'Lower slowly until your arms are straight.']),
+  x('Dumbbell row', 'strength', ['back', 'biceps'], ['dumbbell', 'bench'], 'beginner', 'weight_reps',
+    ['Rest one hand and knee on a bench with a dumbbell in the other hand.', 'Pull the weight towards your hip, keeping your back flat.', 'Lower with control, then switch sides.']),
+  x('Resistance band row', 'strength', ['back', 'biceps'], ['resistance_band'], 'beginner', 'reps',
+    ['Anchor the band at chest height and hold the ends.', 'Pull your elbows back, squeezing your shoulder blades together.', 'Return slowly.']),
+  x('Dumbbell overhead press', 'strength', ['shoulders', 'triceps'], ['dumbbell'], 'intermediate', 'weight_reps',
+    ['Hold a dumbbell at each shoulder.', 'Press overhead until your arms are straight.', 'Lower to your shoulders with control.']),
+  x('Lateral raise', 'strength', ['shoulders'], ['dumbbell'], 'beginner', 'weight_reps',
+    ['Stand with a light dumbbell in each hand at your sides.', 'Raise your arms out to the sides to shoulder height.', 'Lower slowly.']),
+  x('Dumbbell bicep curl', 'strength', ['biceps'], ['dumbbell'], 'beginner', 'weight_reps',
+    ['Stand holding dumbbells with palms forward.', 'Curl the weights towards your shoulders without swinging.', 'Lower slowly.']),
+  x('Bench triceps dip', 'strength', ['triceps', 'chest'], ['bench'], 'intermediate', 'reps',
+    ['Sit on the edge of a bench and place your hands beside your hips.', 'Slide forward and lower your body by bending your elbows.', 'Press back up.']),
+  // Strength: lower body
+  x('Bodyweight squat', 'strength', ['quads', 'glutes'], ['none'], 'beginner', 'reps',
+    ['Stand with feet shoulder-width apart.', 'Sit your hips back and down, keeping your chest up.', 'Push through your feet to stand.'], 'A basic lower-body movement.'),
+  x('Goblet squat', 'strength', ['quads', 'glutes', 'core'], ['dumbbell', 'kettlebell'], 'beginner', 'weight_reps',
+    ['Hold a weight close to your chest.', 'Squat down between your knees, keeping your chest up.', 'Stand back up.']),
+  x('Barbell back squat', 'strength', ['quads', 'glutes', 'hamstrings'], ['barbell'], 'intermediate', 'weight_reps',
+    ['Rest the bar across your upper back.', 'Squat down with control until your thighs are about parallel to the floor.', 'Drive up through your feet. Learn the movement with a light weight first.']),
+  x('Reverse lunge', 'strength', ['quads', 'glutes', 'hamstrings'], ['none'], 'beginner', 'reps',
+    ['Stand tall, then step one foot back.', 'Lower until both knees are bent about 90 degrees.', 'Push through the front foot to return, then switch legs.']),
+  x('Romanian deadlift', 'strength', ['hamstrings', 'glutes', 'back'], ['barbell', 'dumbbell'], 'intermediate', 'weight_reps',
+    ['Hold the weight in front of your thighs with a soft bend in your knees.', 'Push your hips back and lower the weight along your legs, keeping your back flat.', 'Squeeze your glutes to stand tall.']),
+  x('Glute bridge', 'strength', ['glutes', 'hamstrings'], ['none'], 'beginner', 'reps',
+    ['Lie on your back with knees bent and feet flat.', 'Lift your hips until your body forms a straight line.', 'Lower slowly.']),
+  x('Standing calf raise', 'strength', ['calves'], ['none'], 'beginner', 'reps',
+    ['Stand tall with feet hip-width apart.', 'Rise onto your toes as high as you can.', 'Lower slowly.']),
+  x('Kettlebell swing', 'strength', ['glutes', 'hamstrings', 'back'], ['kettlebell'], 'intermediate', 'weight_reps',
+    ['Stand with the kettlebell on the floor in front of you and hinge to grip it.', 'Hike it back between your legs, then drive your hips forward to swing it to chest height.', 'Let it swing back and repeat.']),
+  // Core
+  x('Plank', 'core', ['core'], ['none'], 'beginner', 'time',
+    ['Rest on your forearms and toes with your body in a straight line.', 'Keep your core tight and breathe steadily.', 'Hold for the set time.']),
+  x('Side plank', 'core', ['core'], ['none'], 'intermediate', 'time',
+    ['Lie on your side and prop yourself on one forearm.', 'Lift your hips so your body is in a straight line.', 'Hold, then switch sides.']),
+  x('Crunch', 'core', ['core'], ['none'], 'beginner', 'reps',
+    ['Lie on your back with knees bent.', 'Curl your shoulders off the floor using your abs.', 'Lower slowly.']),
+  x('Mountain climber', 'core', ['core', 'shoulders'], ['none'], 'intermediate', 'time',
+    ['Start in a high plank.', 'Drive one knee towards your chest, then switch quickly.', 'Keep your hips low and steady.']),
+  // Cardio
+  x('Jumping jacks', 'cardio', ['full_body'], ['none'], 'beginner', 'time',
+    ['Stand with feet together and arms at your sides.', 'Jump your feet apart while raising your arms overhead.', 'Jump back to the start.']),
+  x('Burpee', 'cardio', ['full_body'], ['none'], 'advanced', 'reps',
+    ['From standing, squat and place your hands on the floor.', 'Jump your feet back to a plank, then jump them forward.', 'Jump up with your arms overhead.']),
+  x('Running', 'cardio', ['quads', 'hamstrings', 'calves'], ['none'], 'beginner', 'distance',
+    ['Start with an easy pace you can talk at.', 'Land softly and keep your posture tall.', 'Cool down with a few minutes of walking.']),
+  x('Cycling', 'cardio', ['quads', 'glutes'], ['cardio_machine'], 'beginner', 'distance',
+    ['Set the seat so your knee is slightly bent at the bottom of the pedal stroke.', 'Pedal at a steady, comfortable pace.', 'Finish with an easy spin.']),
+  x('Skipping rope', 'cardio', ['calves', 'full_body'], ['none'], 'intermediate', 'time',
+    ['Hold the rope handles at hip height.', 'Turn the rope with your wrists and jump just high enough to clear it.', 'Land softly on the balls of your feet.']),
+  x('Rowing machine', 'cardio', ['back', 'quads', 'full_body'], ['cardio_machine'], 'intermediate', 'distance',
+    ['Strap in and grip the handle with straight arms.', 'Push with your legs first, then lean back and pull the handle to your ribs.', 'Reverse the order to return.']),
+  // Mobility
+  x('Cat-cow stretch', 'mobility', ['back', 'core'], ['none'], 'beginner', 'time',
+    ['Start on hands and knees.', 'Arch your back and look up, then round your back and tuck your chin.', 'Move slowly with your breath.']),
+  x('Kneeling hip flexor stretch', 'mobility', ['quads', 'glutes'], ['none'], 'beginner', 'time',
+    ['Kneel on one knee with the other foot in front.', 'Gently shift your hips forward until you feel a stretch at the front of the hip.', 'Hold, then switch sides.']),
+  x("Child's pose", 'mobility', ['back'], ['none'], 'beginner', 'time',
+    ['Kneel and sit back on your heels.', 'Reach your arms forward and lower your chest towards the floor.', 'Breathe slowly and relax.']),
+];
