@@ -19,7 +19,7 @@ if (missing.length > 0) {
 }
 
 for (const name of ["JWT_SECRET", "ADMIN_JWT_SECRET"]) {
-  if (process.env[name].length < 10) {
+  if (process.env[name].length < 32) {
     throw new Error(`${name} must be at least 32 characters long.`);
   }
 }
