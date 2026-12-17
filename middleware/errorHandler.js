@@ -48,6 +48,8 @@ export function errorHandler(err, req, res, next) {
   }
 
   if (status >= 500 && !env.isTest) console.error(err);
+  // On your own computer (development) the real cause is added to the message so a 500 is never a mystery.
+  if (status >= 500 && env.nodeEnv === 'development') message = `${message} [${err?.name ?? 'Error'}: ${err?.message ?? err}]`;
 
   const body = { success: false, message, code };
   if (details) body.details = details;

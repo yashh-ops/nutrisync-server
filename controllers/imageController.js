@@ -6,7 +6,7 @@ import Recipe from '../models/Recipe.js';
 import WorkoutPlan from '../models/WorkoutPlan.js';
 import { TYPE_RULES } from '../config/contentTypes.js';
 import { recordAudit } from '../services/auditService.js';
-import { deleteImage, imagesConfigured, uploadImage } from '../services/imageService.js';
+import { checkImageService, deleteImage, uploadImage } from '../services/imageService.js';
 import AppError from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { sendSuccess } from '../utils/response.js';
@@ -41,7 +41,8 @@ async function loadRecord(req) {
 const audit = (req, record, action) =>
   recordAudit({ actor: req.admin, req, action, resourceType: req.imageKind.label, resourceId: record._id, metadata: { name: record.name ?? record.title } });
 
-export const imageStatus = asyncHandler(async (req, res) => sendSuccess(res, { configured: imagesConfigured() }));
+// { configured, working, reason }: `working` is false when the saved credentials were tried and refused, with the reason.
+export const imageStatus = asyncHandler(async (req, res) => sendSuccess(res, await checkImageService()));
 
 // Replace: the new image is uploaded first, then saved, then the old one is removed, so a failure never leaves a record without its picture.
 export const putImage = asyncHandler(async (req, res) => {
@@ -51,7 +52,12 @@ export const putImage = asyncHandler(async (req, res) => {
   const stored = await uploadImage(req.file.buffer, { folder: req.imageKind.folder });
   record.image = stored;
   record.updatedBy = req.admin._id;
-  await record.save();
+  try {
+    await record.save();
+  } catch (error) {
+    await deleteImage(stored.publicId); // do not leave an unused picture behind in Cloudinary
+    throw error;
+  }
   if (old && old !== stored.publicId) await deleteImage(old);
   await audit(req, record, 'image.update');
   sendSuccess(res, { image: record.image.toJSON() }, 'Image saved');

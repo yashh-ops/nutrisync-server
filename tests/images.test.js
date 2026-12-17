@@ -7,6 +7,7 @@ const deleted = [];
 vi.mock('../services/imageService.js', () => ({
   MAX_IMAGE_BYTES: 5 * 1024 * 1024,
   imagesConfigured: () => true,
+  checkImageService: async () => ({ configured: true, working: true, reason: null }),
   detectImageType: () => 'jpeg',
   uploadImage: async (buffer, { folder }) => {
     const id = `nutrisync/${folder}/pic${uploaded.length + 1}`;
