@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import {
   ACTIVITY_LEVELS, DIETARY_PREFERENCES, FITNESS_GOALS, HEIGHT_UNITS, SEX_VALUES, VOLUME_UNITS,

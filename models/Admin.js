@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { PERMISSIONS, ROLES } from '../config/permissions.js';
 import { hashPassword } from '../utils/password.js';

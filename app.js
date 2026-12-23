@@ -3,6 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
+import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { createLimiter } from './middleware/rateLimiters.js';
@@ -82,4 +83,33 @@ export function createApp({ rateLimits = {} } = {}) {
   app.use(notFound);
   app.use(errorHandler);
   return app;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Vercel entry point. Vercel's Express support loads this file (app.js is the first name it looks for) and needs a DEFAULT
+// export that is a function or a server; it never runs server.js, and it never calls listen(). Without this export every
+// request failed with: Invalid export found in module "/var/task/app.js". The default export must be a function or server.
+// On Vercel each request may start a fresh instance, so the database is connected on demand and the connection is reused
+// while the instance stays warm. Locally and on hosts that run `npm start`, server.js is used and this is not touched.
+// ---------------------------------------------------------------------------------------------------------------------
+let appInstance;
+let connecting;
+
+async function ensureDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+  connecting ??= connectDB().finally(() => {
+    connecting = undefined;
+  });
+  await connecting;
+}
+
+export default async function handler(req, res) {
+  try {
+    await ensureDatabase();
+  } catch (error) {
+    console.error('Database connection failed:', error?.message ?? error);
+    return res.status(503).json({ success: false, message: 'The database is not reachable right now. Please try again shortly.', code: 'DATABASE_UNAVAILABLE' });
+  }
+  appInstance ??= createApp();
+  return appInstance(req, res);
 }

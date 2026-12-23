@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import { env } from '../config/env.js';
 
 export const hashPassword = (plain) => bcrypt.hash(plain, env.bcryptRounds);
