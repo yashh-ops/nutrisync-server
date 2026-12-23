@@ -1,6 +1,10 @@
 // Adds the official meal plan templates. Run "npm run seed:recipes" first, because templates are built from recipes.
 // Safe to run again: it only ADDS missing templates (matched by slug) and never changes existing ones.
 // Saved as published (use --draft for drafts). A template is only published when every recipe in it is published.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import '../config/env.js';

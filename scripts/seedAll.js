@@ -4,6 +4,10 @@
 //   npm run seed -- --only=foods,recipes
 //   npm run seed:check                 -> validates the data files without touching a database
 // Each step only ADDS what is missing, so it is safe to run again and never overwrites admin edits.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 

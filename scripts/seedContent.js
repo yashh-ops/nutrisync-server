@@ -1,6 +1,10 @@
 // Adds the landing-page content (menu links, banner, announcements, sections, FAQs, SEO text).
 // Safe to run again: an item is matched by type + title + placement and is never overwritten.
 // Saved as published; use --draft to save drafts. Edit everything later from the admin Content page.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import '../config/env.js';

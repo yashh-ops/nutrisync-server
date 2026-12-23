@@ -10,6 +10,10 @@
 // next best result for each missing file and never reuses a photo. Pexels asks you to credit it and the photographers:
 // seed-images/CREDITS.csv lists them. Read Pexels' current licence and API terms before launch.
 // Files already in a folder (yours, or from an earlier run) are never replaced.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import 'dotenv/config';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

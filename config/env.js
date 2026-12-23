@@ -61,6 +61,8 @@ export const env = Object.freeze({
   // Browsers require Secure when SameSite=None.
   cookieSecure: isProduction || cookieSameSite === 'none',
   trustProxy: readInt('TRUST_PROXY', 0, { min: 0 }),
+  // Temporary debugging aid: LOG_REQUESTS=true prints every request's method and path (see app.js).
+  logRequests: process.env.LOG_REQUESTS === 'true',
   bcryptRounds: readInt('BCRYPT_ROUNDS', 12, { min: 4 }),
   rateLimits: Object.freeze({
     generalMax: readInt('GENERAL_RATE_LIMIT_MAX', 300),

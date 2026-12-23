@@ -1,6 +1,10 @@
 // One-time, controlled way to create the first Super Admin. There is no public endpoint for this.
 // Usage (PowerShell/bash): set SUPER_ADMIN_EMAIL, SUPER_ADMIN_PASSWORD (and optionally SUPER_ADMIN_NAME) then:
 //   npm run admin:create-super
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import '../config/env.js';

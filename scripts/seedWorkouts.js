@@ -1,6 +1,10 @@
 // Adds sample exercises and workout plans for development. Safe to run again: it only ADDS what is missing
 // (matched by slug) and never changes existing items. Saved as published sample content (isSample = true);
 // use --draft to save drafts instead.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import '../config/env.js';

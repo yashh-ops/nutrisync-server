@@ -7,6 +7,10 @@
 //   npm run seed:images:local            same as the line above: moves the website's local pictures to Cloudinary in one go
 // Needs CLOUDINARY_* in .env and the seeded items in the database. Safe to run again: each picture has a fixed
 // Cloudinary id, so a second run updates it instead of making a duplicate.
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

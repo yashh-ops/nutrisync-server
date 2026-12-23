@@ -1,5 +1,5 @@
-import bcrypt from "bcryptjs";
-import { env } from "../config/env.js";
+import bcrypt from 'bcrypt';
+import { env } from '../config/env.js';
 
 export const hashPassword = (plain) => bcrypt.hash(plain, env.bcryptRounds);
 
@@ -7,7 +7,7 @@ export const hashPassword = (plain) => bcrypt.hash(plain, env.bcryptRounds);
 // time does not reveal whether the account exists.
 let dummyHash;
 export async function burnPasswordCheck(plain) {
-  dummyHash ??= await bcrypt.hash("not-a-real-password", env.bcryptRounds);
+  dummyHash ??= await bcrypt.hash('not-a-real-password', env.bcryptRounds);
   await bcrypt.compare(plain, dummyHash);
   return false;
 }

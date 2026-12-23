@@ -3,6 +3,10 @@
 //   npm run seed:foods            -> adds foods as published
 //   npm run seed:foods -- --draft -> adds foods as drafts
 // Adds the original sample list plus the extended list (see data/foodsExtended.js).
+import dns from 'node:dns';
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import '../config/env.js';

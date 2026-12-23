@@ -2,8 +2,13 @@ import { ZodError } from 'zod';
 import { env } from '../config/env.js';
 import AppError from '../utils/AppError.js';
 
-// Unknown /api routes.
+// Anything no route matched. The response body stays the same; the server log says which path it was, and hints at the
+// usual cause when the path does not start with /api (a client whose API base URL is missing "/api").
 export function notFound(req, res, next) {
+  if (!env.isTest) {
+    const path = req.originalUrl.split('?')[0];
+    console.warn(`404 ${req.method} ${path}${path.startsWith('/api') ? '' : '  <- no /api prefix: check the VITE_API_URL the frontend was built with, or any proxy that strips /api'}`);
+  }
   next(new AppError(404, 'The requested resource was not found', 'NOT_FOUND'));
 }
 
