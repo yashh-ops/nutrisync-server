@@ -10,7 +10,8 @@ export const VOLUME_UNITS = ['ml', 'fl_oz'];
 // The non-metric choices. An admin setting (imperialUnitsEnabled) decides whether people can newly choose them.
 export const IMPERIAL_UNITS = ['lb', 'ft_in', 'fl_oz'];
 
-export const FOOD_CUISINES = ['indian', 'international'];
+// 'international' is kept for existing data (anything not Indian that has no more specific cuisine).
+export const FOOD_CUISINES = ['indian', 'international', 'italian', 'mexican', 'chinese', 'japanese', 'thai', 'korean', 'mediterranean', 'middle_eastern', 'american', 'french'];
 export const FOOD_BASE_UNITS = ['g', 'ml']; // nutrition is stored per 100 g or per 100 ml
 export const FOOD_STATUSES = ['draft', 'published'];
 export const FOOD_SOURCE_KINDS = ['sample', 'reference_database', 'manufacturer_label', 'other'];

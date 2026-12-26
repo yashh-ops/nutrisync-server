@@ -12,6 +12,7 @@ import { moreFoods } from './data/foodsMore.js';
 import { recipes } from './data/recipes.js';
 import { extendedRecipes } from './data/recipesExtended.js';
 import { moreRecipes } from './data/recipesMore.js';
+import { worldRecipes } from './data/recipesWorld.js';
 import { exercises } from './data/exercises.js';
 import { extendedExercises } from './data/exercisesExtended.js';
 import { moreExercises } from './data/exercisesMore.js';
@@ -43,7 +44,7 @@ for (const f of allFoods) {
   if (f.servings.some((s) => !(s.amount > 0))) bad(`food ${f.name}`, 'a serving amount must be above 0');
 }
 
-const allRecipes = [...recipes, ...extendedRecipes, ...moreRecipes];
+const allRecipes = [...recipes, ...extendedRecipes, ...moreRecipes, ...worldRecipes];
 unique('recipes', allRecipes.map((r) => r.name));
 const recipeByName = new Map(allRecipes.map((r) => [r.name, r]));
 const perServing = (r) => r.ingredients.reduce((sum, i) => sum + ((foodBySlug.get(i.food)?.nutrition.calories ?? 0) * i.quantity) / 100, 0) / r.servings;

@@ -1,3 +1,4 @@
+import { dietFilter } from '../utils/dietFilter.js';
 import Food from '../models/Food.js';
 import FoodCategory from '../models/FoodCategory.js';
 import { calculateNutrition, resolveQuantity, toPublicFood } from '../services/foodService.js';
@@ -31,7 +32,8 @@ export const listFoods = asyncHandler(async (req, res) => {
     filter.category = found._id;
   }
   if (cuisine) filter.cuisine = cuisine;
-  if (diet?.length) filter.dietTags = { $all: diet };
+  const dietMatch = dietFilter(diet);
+  if (dietMatch) filter.dietTags = dietMatch;
   // Search text is escaped, so characters like "." or "(" are matched literally.
   if (q) filter.searchText = new RegExp(escapeRegex(q.toLowerCase()));
 

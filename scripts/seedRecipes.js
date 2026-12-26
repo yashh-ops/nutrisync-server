@@ -15,13 +15,14 @@ import { slugify } from '../utils/slugify.js';
 import { recipes } from './data/recipes.js';
 import { extendedRecipes } from './data/recipesExtended.js';
 import { moreRecipes } from './data/recipesMore.js';
+import { worldRecipes } from './data/recipesWorld.js';
 
 const asDraft = process.argv.includes('--draft');
 
 async function main() {
   await connectDB();
 
-  const all = [...recipes, ...extendedRecipes, ...moreRecipes];
+  const all = [...recipes, ...extendedRecipes, ...moreRecipes, ...worldRecipes];
   const slugs = [...new Set(all.flatMap((r) => r.ingredients.map((i) => i.food)))];
   const foods = await Food.find({ slug: { $in: slugs } }).select('_id slug dietTags');
   const idBySlug = new Map(foods.map((f) => [f.slug, f._id]));
@@ -34,7 +35,7 @@ async function main() {
 
   let added = 0;
   let skipped = 0;
-  const extended = new Set([...extendedRecipes, ...moreRecipes]);
+  const extended = new Set([...extendedRecipes, ...moreRecipes, ...worldRecipes]);
   for (const item of all) {
     const slug = slugify(item.name);
     if (await Recipe.exists({ slug })) {

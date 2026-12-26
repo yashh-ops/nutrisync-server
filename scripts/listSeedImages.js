@@ -11,6 +11,7 @@ import { moreFoods } from './data/foodsMore.js';
 import { recipes } from './data/recipes.js';
 import { extendedRecipes } from './data/recipesExtended.js';
 import { moreRecipes } from './data/recipesMore.js';
+import { worldRecipes } from './data/recipesWorld.js';
 import { exercises } from './data/exercises.js';
 import { extendedExercises } from './data/exercisesExtended.js';
 import { moreExercises } from './data/exercisesMore.js';
@@ -21,7 +22,7 @@ import { mealPlanTemplates } from './data/mealPlanTemplates.js';
 
 export const IMAGE_GROUPS = [
   { folder: 'foods', label: 'Foods', names: [...foods, ...extendedFoods, ...moreFoods].map((x) => x.name) },
-  { folder: 'recipes', label: 'Recipes', names: [...recipes, ...extendedRecipes, ...moreRecipes].map((x) => x.name) },
+  { folder: 'recipes', label: 'Recipes', names: [...recipes, ...extendedRecipes, ...moreRecipes, ...worldRecipes].map((x) => x.name) },
   { folder: 'exercises', label: 'Exercises', names: [...exercises, ...extendedExercises, ...moreExercises].map((x) => x.name) },
   { folder: 'workout-plans', label: 'Workout plans', names: [...plans, ...extendedPlans, ...morePlans].map((x) => x.name) },
   { folder: 'meal-plan-templates', label: 'Meal plan templates', names: mealPlanTemplates.map((x) => x.name) },

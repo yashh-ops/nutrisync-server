@@ -1,3 +1,4 @@
+import { dietFilter } from '../utils/dietFilter.js';
 import Recipe from '../models/Recipe.js';
 import { toRecipeDetail, toRecipeSummary } from '../services/recipeService.js';
 import AppError from '../utils/AppError.js';
@@ -13,7 +14,8 @@ export const listRecipes = asyncHandler(async (req, res) => {
   const filter = { status: 'published' };
   if (mealType) filter.mealTypes = mealType;
   if (cuisine) filter.cuisine = cuisine;
-  if (diet?.length) filter.dietTags = { $all: diet };
+  const dietMatch = dietFilter(diet);
+  if (dietMatch) filter.dietTags = dietMatch;
   if (q) filter.searchText = new RegExp(escapeRegex(q.toLowerCase()));
 
   const [recipes, total] = await Promise.all([
