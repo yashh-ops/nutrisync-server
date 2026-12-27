@@ -47,6 +47,8 @@ const workoutPlanSchema = new mongoose.Schema(
     difficulty: { type: String, enum: DIFFICULTIES, required: true },
     weeks: { ...whole(1, 52), required: true },
     days: { type: [daySchema], validate: { validator: (l) => l.length >= 1 && l.length <= 7, message: 'Use 1 to 7 training days' } },
+    // A YouTube video ID (11 characters) for an in-app demonstration video. Stored as the ID only; see utils/youtube.js.
+    videoId: { type: String, trim: true, validate: { validator: (id) => !id || /^[A-Za-z0-9_-]{11}$/.test(id), message: 'Use a valid YouTube video ID' } },
     image: imageField,
     isSample: { type: Boolean, default: false },
     status: { type: String, enum: FOOD_STATUSES, default: 'draft' },

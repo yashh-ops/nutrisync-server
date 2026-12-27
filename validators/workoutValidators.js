@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { parseYoutubeId } from '../utils/youtube.js';
 import {
   DIFFICULTIES, EQUIPMENT, EXERCISE_CATEGORIES, FOOD_STATUSES, MEASUREMENT_TYPES, MUSCLE_GROUPS, WORKOUT_GOALS,
 } from '../config/userOptions.js';
@@ -35,6 +36,18 @@ const exerciseShape = {
   measurementType: z.enum(MEASUREMENT_TYPES),
   instructions: z.array(z.string().trim().min(1).max(400)).min(1).max(15),
   // Empty string clears the link. Only https links are accepted.
+  // A YouTube link or ID typed by an admin. Stored as the normalised 11-character ID only ('' removes the video).
+  videoId: z.union([
+    z.literal(''),
+    z.string().trim().max(300).transform((value, ctx) => {
+      const id = parseYoutubeId(value);
+      if (!id) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Use a YouTube link or the 11-character video ID' });
+        return z.NEVER;
+      }
+      return id;
+    }),
+  ]),
   mediaUrl: z.union([z.literal(''), z.string().trim().url('Enter a valid link').max(500).refine((u) => u.startsWith('https://'), 'Use an https link')]),
 };
 
@@ -49,6 +62,7 @@ export const createExerciseBody = z
     instructions: exerciseShape.instructions,
     description: exerciseShape.description.optional(),
     mediaUrl: exerciseShape.mediaUrl.optional(),
+    videoId: exerciseShape.videoId.optional(),
   })
   .strict();
 export const updateExerciseBody = z.object(exerciseShape).partial().strict().refine(hasFields, 'Provide at least one field to update');
@@ -75,6 +89,7 @@ const planShape = {
   goal: z.enum(WORKOUT_GOALS),
   difficulty: z.enum(DIFFICULTIES),
   weeks: z.number().int().min(1).max(52),
+  videoId: exerciseShape.videoId, // optional demonstration video, see utils/youtube.js
   days: z
     .array(z.object({ name: z.string().trim().min(1).max(60), exercises: z.array(plannedExercise).min(1).max(20) }).strict())
     .min(1)
@@ -82,7 +97,7 @@ const planShape = {
 };
 
 export const createPlanBody = z
-  .object({ name: planShape.name, goal: planShape.goal, difficulty: planShape.difficulty, weeks: planShape.weeks, days: planShape.days, description: planShape.description.optional() })
+  .object({ name: planShape.name, goal: planShape.goal, difficulty: planShape.difficulty, weeks: planShape.weeks, days: planShape.days, description: planShape.description.optional(), videoId: planShape.videoId.optional() })
   .strict();
 export const updatePlanBody = z.object(planShape).partial().strict().refine(hasFields, 'Provide at least one field to update');
 export const adminPlanListQuery = z.object({ ...paginationQuery, q: searchText.optional(), status: z.enum(FOOD_STATUSES).optional() }).strict();

@@ -19,6 +19,7 @@ export const toPlanSummary = (plan) => ({
 
 export const toPlanDetail = (plan) => ({
   ...toPlanSummary(plan),
+  videoId: plan.videoId ?? null,
   days: plan.days.map((day) => ({
     id: String(day._id),
     name: day.name,

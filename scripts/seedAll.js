@@ -6,7 +6,9 @@
 // Each step only ADDS what is missing, so it is safe to run again and never overwrites admin edits.
 import dns from 'node:dns';
 
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+// Needed only when the MongoDB Atlas (mongodb+srv) lookup fails on this network (querySrv ECONNREFUSED). Set DNS_FALLBACK=off
+// in .env to use the machine's own DNS instead. It does not affect HTTP errors such as 409, or a refused connection to :5000.
+if (process.env.DNS_FALLBACK !== 'off') dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';

@@ -1,6 +1,8 @@
 import dns from 'node:dns';
 
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+// Needed only when the MongoDB Atlas (mongodb+srv) lookup fails on this network (querySrv ECONNREFUSED). Set DNS_FALLBACK=off
+// in .env to use the machine's own DNS instead. It does not affect HTTP errors such as 409, or a refused connection to :5000.
+if (process.env.DNS_FALLBACK !== 'off') dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 import { connectDB } from './config/db.js';
 import { env } from './config/env.js'; // validates environment variables on import

@@ -63,7 +63,7 @@ export const createPlan = asyncHandler(async (req, res) => {
   const slug = slugify(req.body.name);
   if (!slug) throw new AppError(422, 'The name must contain letters or numbers.', 'VALIDATION_ERROR');
   if (await WorkoutPlan.exists({ slug })) throw new AppError(409, 'A workout plan with this name already exists.', 'PLAN_EXISTS');
-  const created = await WorkoutPlan.create({ ...req.body, slug, status: 'draft', createdBy: req.admin._id, updatedBy: req.admin._id });
+  const created = await WorkoutPlan.create({ ...req.body, videoId: req.body.videoId || undefined, slug, status: 'draft', createdBy: req.admin._id, updatedBy: req.admin._id });
   const plan = await loadPlan(created._id);
   await audit(req, 'workout_plan.create', plan);
   sendSuccess(res, { plan: { ...toPlanDetail(plan), status: plan.status, updatedAt: plan.updatedAt } }, 'Workout plan created', 201);
@@ -72,7 +72,7 @@ export const createPlan = asyncHandler(async (req, res) => {
 export const updatePlan = asyncHandler(async (req, res) => {
   const plan = await loadPlan(req.params.id);
   if (req.body.days) await assertDaysValid(req.body.days);
-  for (const [key, value] of Object.entries(req.body)) plan[key] = value; // keys limited by the strict schema
+  for (const [key, value] of Object.entries(req.body)) plan[key] = key === 'videoId' && value === '' ? undefined : value; // keys limited by the strict schema
   plan.updatedBy = req.admin._id;
   await plan.save();
   const fresh = await loadPlan(plan._id);

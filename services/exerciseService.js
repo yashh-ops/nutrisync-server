@@ -13,6 +13,7 @@ export const toPublicExercise = (exercise) => ({
   measurementType: exercise.measurementType,
   instructions: exercise.instructions,
   mediaUrl: exercise.mediaUrl,
+  videoId: exercise.videoId ?? null,
   image: exercise.image?.url ?? null,
   isSample: Boolean(exercise.isSample),
 });

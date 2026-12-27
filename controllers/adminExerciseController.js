@@ -42,7 +42,7 @@ export const createExercise = asyncHandler(async (req, res) => {
   const slug = slugify(req.body.name);
   if (!slug) throw new AppError(422, 'The name must contain letters or numbers.', 'VALIDATION_ERROR');
   if (await Exercise.exists({ slug })) throw new AppError(409, 'An exercise with this name already exists.', 'EXERCISE_EXISTS');
-  const exercise = await Exercise.create({ ...req.body, slug, status: 'draft', createdBy: req.admin._id, updatedBy: req.admin._id });
+  const exercise = await Exercise.create({ ...req.body, videoId: req.body.videoId || undefined, slug, status: 'draft', createdBy: req.admin._id, updatedBy: req.admin._id });
   await audit(req, 'exercise.create', exercise);
   sendSuccess(res, { exercise: exercise.toJSON() }, 'Exercise created', 201);
 });
@@ -54,7 +54,7 @@ export const updateExercise = asyncHandler(async (req, res) => {
     if (await usedInPlan(exercise._id)) throw new AppError(409, 'This exercise is used in a workout plan, so how it is measured cannot change.', 'EXERCISE_IN_PLAN');
     if (await usedByUsers(exercise._id)) throw new AppError(409, 'Users have logged or saved this exercise, so how it is measured cannot change.', 'EXERCISE_IN_USE');
   }
-  for (const [key, value] of Object.entries(req.body)) exercise[key] = key === 'mediaUrl' && value === '' ? undefined : value;
+  for (const [key, value] of Object.entries(req.body)) exercise[key] = (key === 'mediaUrl' || key === 'videoId') && value === '' ? undefined : value;
   exercise.updatedBy = req.admin._id;
   await exercise.save();
   await audit(req, 'exercise.update', exercise, { fields: Object.keys(req.body) });
