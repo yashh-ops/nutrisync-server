@@ -19,7 +19,7 @@ export const startSessionBody = z
       z.object({ type: z.literal('plan'), planId: objectId, dayId: objectId }).strict(),
       z.object({ type: z.literal('custom'), workoutId: objectId }).strict(),
       z.object({ type: z.literal('freeform'), name: z.string().trim().min(1).max(120).optional() }).strict(),
-    ]),
+    ]).default({ type: 'freeform' }), // no starting point means an empty workout
   })
   .strict();
 
