@@ -2,6 +2,8 @@
 //   npm run seed:images:download -- --dry-run        show the search for each item, download nothing
 //   npm run seed:images:download                     download up to 90 missing pictures (see --limit)
 //   npm run seed:images:download -- --only=foods --limit=150
+//   npm run images:foods                             foods only, saved straight into frontend/public/images/foods/ (the local
+//                                                    food pictures the website shows by default; see docs/FOOD_IMAGES.md)
 // Photos come from Pexels (free API key: pexels.com/api, put PEXELS_API_KEY=... in backend/.env). They are saved as
 // seed-images/<folder>/<slug>.jpg, the exact names "npm run seed:images" expects. Then run that command to upload them.
 //
@@ -30,7 +32,9 @@ const dryRun = flag('--dry-run');
 const only = value('--only')?.split(',').map((s) => s.trim());
 const limit = Number(value('--limit') ?? 90); // items per run: the free key allows about 200 searches an hour
 
-const root = fileURLToPath(new URL('../seed-images/', import.meta.url));
+const root = fileURLToPath(new URL('../seed-images/', import.meta.url)); // state, credits and the review page always live here
+const dest = value('--dest'); // --dest=frontend puts the pictures into frontend/public/images/ instead of seed-images/
+const out = dest === 'frontend' ? fileURLToPath(new URL('../../frontend/public/images/', import.meta.url)) : root;
 const statePath = `${root}_download-state.json`;
 const queriesPath = value('--queries') ?? `${root}queries.json`; // optional { "foods/idiyappam": "string hoppers" }
 const KEY = process.env.PEXELS_API_KEY;
@@ -67,12 +71,12 @@ async function main() {
 
   outer: for (const group of IMAGE_GROUPS) {
     if (only && !only.includes(group.folder)) continue;
-    mkdirSync(`${root}${group.folder}`, { recursive: true });
+    mkdirSync(`${out}${group.folder}`, { recursive: true });
     for (const name of group.names) {
       const slug = group.literal ? name : slugify(name);
       const key = `${group.folder}/${slug}`;
-      const file = `${root}${key}.jpg`;
-      if (['.jpg', '.jpeg', '.png', '.webp'].some((ext) => existsSync(`${root}${key}${ext}`))) { counts.skipped += 1; continue; }
+      const file = `${out}${key}.jpg`;
+      if (['.jpg', '.jpeg', '.png', '.webp', '.avif'].some((ext) => existsSync(`${out}${key}${ext}`))) { counts.skipped += 1; continue; }
       if (handled >= limit) { stopped = stopped || `Stopped after ${limit} items (--limit). Run again to continue.`; break outer; }
       handled += 1;
       const query = queryFor(group, name, custom);
@@ -111,18 +115,19 @@ async function main() {
   if (!dryRun) writeReports(state);
   console.log(`\n${dryRun ? 'Would search for' : 'Saved'}: ${dryRun ? handled : counts.saved}. Already had a file: ${counts.skipped}. No new photo found: ${counts.none}.`);
   if (stopped) console.log(stopped);
-  if (!dryRun && counts.saved) console.log('Next: open backend/seed-images/REVIEW.html, delete files that look wrong, run this again to replace them, then run: npm run seed:images');
+  if (!dryRun && counts.saved) console.log(`Next: open backend/seed-images/REVIEW.html, delete files that look wrong, run this again to replace them${dest === 'frontend' ? '. Then commit frontend/public/images/foods and push.' : ', then run: npm run seed:images'}`);
 }
 
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const csv = (t) => `"${String(t ?? '').replace(/"/g, '""')}"`;
 
 // CREDITS.csv for attribution and REVIEW.html to check pictures at a glance (uncertain ones first).
+const imgBase = dest === 'frontend' ? '../../frontend/public/images/' : ''; // where REVIEW.html finds the pictures
 function writeReports(state) {
-  const rows = Object.entries(state).filter(([key, s]) => s.chosen && existsSync(`${root}${key}.jpg`)).map(([key, s]) => ({ key, ...s.chosen }));
+  const rows = Object.entries(state).filter(([key, s]) => s.chosen && existsSync(`${out}${key}.jpg`)).map(([key, s]) => ({ key, ...s.chosen }));
   writeFileSync(`${root}CREDITS.csv`, `${['folder,slug,item,confidence,search,photographer,photographer_page,photo_page'].concat(rows.map((r) => [r.folder, r.slug, csv(r.item), r.confidence, csv(r.query), csv(r.photographer), r.photographerUrl, r.page].join(','))).join('\n')}\n`);
   rows.sort((a, b) => (a.confidence === b.confidence ? a.key.localeCompare(b.key) : a.confidence === 'check' ? -1 : 1));
-  const cards = rows.map((r) => `<figure class="${r.confidence}"><img src="${esc(r.key)}.jpg" loading="lazy" alt=""><figcaption><b>${esc(r.item)}</b><br>${esc(r.key)}.jpg<br><small>search: ${esc(r.query)}${r.confidence === 'check' ? ' &middot; check' : ''}</small></figcaption></figure>`).join('\n');
+  const cards = rows.map((r) => `<figure class="${r.confidence}"><img src="${esc(imgBase)}${esc(r.key)}.jpg" loading="lazy" alt=""><figcaption><b>${esc(r.item)}</b><br>${esc(r.key)}.jpg<br><small>search: ${esc(r.query)}${r.confidence === 'check' ? ' &middot; check' : ''}</small></figcaption></figure>`).join('\n');
   writeFileSync(`${root}REVIEW.html`, `<!doctype html><meta charset="utf-8"><title>Seed picture review</title><style>body{font:14px system-ui;margin:20px;background:#f5f4ea}figure{display:inline-block;width:220px;margin:8px;vertical-align:top;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden}figure.check{border-color:#d9a441;border-width:2px}img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}figcaption{padding:8px}</style><h1>Review pictures (${rows.length})</h1><p>Amber = picked without a matching description, check these first. Delete a wrong file, then run the download command again to get another one.</p>\n${cards}`);
 }
 

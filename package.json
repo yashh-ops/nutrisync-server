@@ -21,7 +21,8 @@
     "seed:images:list": "node scripts/listSeedImages.js",
     "seed:images": "node scripts/uploadSeedImages.js",
     "seed:images:local": "node scripts/uploadSeedImages.js --dir=../frontend/public/images",
-    "seed:images:download": "node scripts/downloadSeedImages.js"
+    "seed:images:download": "node scripts/downloadSeedImages.js",
+    "images:foods": "node scripts/downloadSeedImages.js --only=foods --dest=frontend --limit=150"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
